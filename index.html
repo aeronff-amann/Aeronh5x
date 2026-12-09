@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>AERONH5X | Free Fire</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#" onclick="showPage('home');return false;">AERONH5X</a>
+    <span class="tag">FREE FIRE • GAMING</span>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <p class="eyebrow">WELCOME TO MY GAMING WORLD</p>
+        <h1>AERONH5X</h1>
+        <p class="goldline">Free Fire Player &amp; Editor</p>
+        <p class="muted">Free Fire Edits • Road to 100K</p>
+      </div>
+      <div class="menu">
+        <button class="menu-card" onclick="showPage('profile')"><span>👤</span><b>MY PROFILE</b><small>Know the creator</small></button>
+        <button class="menu-card" onclick="showPage('sensitivity')"><span>🎯</span><b>SENSITIVITY</b><small>Generate your settings</small></button>
+        <button class="menu-card" onclick="showPage('review')"><span>🆔</span><b>REVIEW YOUR ID</b><small>Check public player details</small></button>
+      </div>
+    </section>
+
+    <section id="profile" class="page">
+      <button class="back" onclick="showPage('home')">← Back</button>
+      <div class="panel profile-panel">
+        <p class="eyebrow">CREATOR PROFILE</p>
+        <h1>AERONH5X</h1>
+        <h3>Free Fire Player &amp; Editor</h3>
+        <p>🎮 Free Fire Edits</p>
+        <p>🚀 Road to 100K</p>
+      </div>
+    </section>
+
+    <section id="sensitivity" class="page">
+      <button class="back" onclick="showPage('home')">← Back</button>
+      <div class="panel">
+        <p class="eyebrow">🎯 PERSONAL SETTINGS</p>
+        <h2>Sensitivity Generator</h2>
+        <label>📱 Phone Brand</label>
+        <select id="brand">
+          <option>AI+</option><option>Samsung</option><option>Redmi</option>
+          <option>Realme</option><option>Vivo</option><option>OPPO</option>
+          <option>OnePlus</option><option>iPhone</option><option>Other</option>
+        </select>
+        <label>📲 Phone Model</label>
+        <input id="model" placeholder="Enter your phone model">
+        <label>🎯 Headshot Mode</label>
+        <select id="mode">
+          <option>One Tap Headshot</option><option>Drag Headshot</option>
+          <option>Balanced Headshot</option><option>Precision Aim</option>
+        </select>
+        <label>⚙️ DPI</label>
+        <select id="dpi"><option>Default</option><option>400</option><option>450</option><option>500</option><option>550</option><option>600</option></select>
+        <button class="primary" onclick="generateSensitivity()">⚡ Generate Sensitivity</button>
+        <div id="sensiResult" class="results hidden"></div>
+        <button id="copyBtn" class="secondary hidden" onclick="copySettings()">📋 Copy Settings</button>
+        <p class="disclaimer">📌 Best results ke liye minimum 2 months regular practice karein.<br>🎯 Headshots guaranteed nahi hain; performance skill aur practice par depend karti hai.</p>
+      </div>
+    </section>
+
+    <section id="review" class="page">
+      <button class="back" onclick="showPage('home')">← Back</button>
+      <div class="panel">
+        <p class="eyebrow">🆔 PLAYER LOOKUP</p>
+        <h2>Review Your ID</h2>
+        <label>UID</label>
+        <input id="uid" inputmode="numeric" maxlength="15" placeholder="Enter Free Fire UID">
+        <label>🌍 Server</label>
+        <select id="server"><option>India</option><option>Singapore</option><option>Brazil</option></select>
+        <button class="primary" id="lookupBtn" onclick="lookupPlayer()">🔍 Review ID</button>
+        <p id="lookupStatus" class="status" aria-live="polite"></p>
+        <div id="playerResult" class="results hidden"></div>
+        <p class="disclaimer">Only public details returned by the connected API can be shown. Missing information will not be guessed. This is an independent fan project, not an official Garena service.</p>
+      </div>
+    </section>
+  </main>
+  <footer>© AERONH5X • Fan-made Free Fire website</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
